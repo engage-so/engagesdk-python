@@ -1,11 +1,15 @@
 import pathlib
+import re
 from setuptools import setup, find_packages
-from engagesdk.version import __version__
+#from engagesdk.version import __version__
 
 DESCRIPTION = 'Engage python SDK'
 
 # The directory containing this file
 HERE = pathlib.Path(__file__).parent
+
+version_file = (HERE / "engagesdk" / "version.py").read_text()
+__version__ = re.search(r"__version__ = ['\"]([^'\"]+)['\"]", version_file).group(1)
 
 # The text of the README.md file
 README = (HERE / "README.md").read_text()
